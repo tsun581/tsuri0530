@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSURI-II — 無悔人生 完全進化計畫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #76b900;
+    --green-bright: #8fd400;
+    --green-dim: #4a7600;
+    --dark: #000000;
+    --dark-1: #0a0a0a;
+    --dark-2: #111111;
+    --dark-3: #1a1a1a;
+    --dark-4: #222222;
+    --gray: #555555;
+    --gray-light: #888888;
+    --white: #ffffff;
+    --white-dim: rgba(255,255,255,0.85);
+    --white-muted: rgba(255,255,255,0.5);
+    --white-ghost: rgba(255,255,255,0.07);
+    --green-glow: rgba(118,185,0,0.15);
+    --green-glow-sm: rgba(118,185,0,0.08);
+    --border: rgba(118,185,0,0.2);
+    --border-dim: rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== GRID PATTERN ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(118,185,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(118,185,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 6% 80px;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(118,185,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-glow-sm);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    display: block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.3rem;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .hero-tagline {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--white-muted);
+    max-width: 680px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 3rem;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .hero-tagline strong {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-bright); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 14px 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--white-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    animation: fadeup 3s infinite;
+    z-index: 1;
+  }
+  .scroll-hint svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  @keyframes fadeup {
+    0%,100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 90px 6%;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .section-desc {
+    color: var(--white-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 620px;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  /* ===== MISSION ===== */
+  .mission {
+    background: var(--dark-2);
+    border-top: 1px solid var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .mission-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .mission-quote {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--white);
+    font-family: 'Noto Sans TC', sans-serif;
+    border-left: 4px solid var(--green);
+    padding: 1.5rem 2rem;
+    background: var(--green-glow-sm);
+    border-radius: 0 8px 8px 0;
+    text-align: left;
+    margin: 2rem 0;
+  }
+  .mission-quote em {
+    color: var(--green);
+    font-style: normal;
+  }
+
+  /* ===== STATS ===== */
+  .stats-bar {
+    background: var(--dark-3);
+    border-top: 1px solid var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 48px 6%;
+  }
+
+  .stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem 3rem;
+    border-right: 1px solid var(--border-dim);
+    flex: 1;
+    min-width: 160px;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--white-muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 540px) {
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border-dim); }
+    .stat-item:last-child { border-bottom: none; }
+  }
+
+  /* ===== MODULES ===== */
+  .modules {
+    background: var(--dark-1);
+  }
+
+  .modules-header {
+    max-width: 1100px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--border-dim);
+    border: 1px solid var(--border-dim);
+  }
+
+  .module-card {
+    background: var(--dark-1);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .module-card:hover { background: var(--dark-3); }
+  .module-card:hover::before { transform: scaleX(1); }
+
+  .module-icon {
+    width: 48px; height: 48px;
+    background: var(--green-glow);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .module-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.6rem;
+  }
+
+  .module-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--white);
+  }
+
+  .module-desc {
+    font-size: 0.88rem;
+    color: var(--white-muted);
+    line-height: 1.75;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  /* ===== DAILY HABITS ===== */
+  .habits {
+    background: var(--dark);
+  }
+
+  .habits-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 840px) {
+    .habits-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .habits-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .habit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-dim);
+    transition: background 0.2s;
+  }
+  .habit-item:first-child { border-top: 1px solid var(--border-dim); }
+
+  .habit-index {
+    width: 32px; height: 32px;
+    background: var(--green-glow-sm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--green);
+    flex-shrink: 0;
+    letter-spacing: 0;
+    margin-top: 2px;
+  }
+
+  .habit-text {
+    font-size: 0.92rem;
+    color: var(--white-dim);
+    line-height: 1.55;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .habits-score {
+    background: var(--dark-3);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 2rem;
+    position: sticky;
+    top: 80px;
+  }
+
+  .score-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.5rem;
+  }
+
+  .score-ring-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .score-ring {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 8px solid var(--dark-4);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 8px solid transparent;
+    border-top-color: var(--green);
+    border-right-color: var(--green);
+    border-bottom-color: var(--green);
+    animation: ring-spin 3s linear infinite;
+    opacity: 0.15;
+  }
+  @keyframes ring-spin {
+    to { transform: rotate(360deg); }
+  }
+  .score-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+  .score-max {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  .score-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+  }
+  .score-row-label {
+    color: var(--white-muted);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .score-row-val {
+    color: var(--white);
+    font-weight: 700;
+    font-family: 'Inter';
+  }
+  .score-bar {
+    height: 4px;
+    background: var(--dark-4);
+    border-radius: 2px;
+    margin-top: 0.3rem;
+  }
+  .score-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+  .coaching-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--green-glow-sm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .coaching-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .coaching-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .coaching-items li {
+    font-size: 0.82rem;
+    color: var(--white-muted);
+    padding-left: 1rem;
+    position: relative;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .coaching-items li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+  }
+
+  /* ===== OGSM ===== */
+  .ogsm-section {
+    background: var(--dark-2);
+    border-top: 1px solid var(--border-dim);
+  }
+
+  .ogsm-grid {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ogsm-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .ogsm-row:last-child { border-bottom: none; }
+
+  .ogsm-row-special {
+    grid-template-columns: 140px 1fr 1fr;
+  }
+
+  .ogsm-label-cell {
+    background: var(--dark-3);
+    padding: 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border-dim);
+  }
+
+  .ogsm-letter {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .ogsm-word {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--gray-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .ogsm-content-cell {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border-dim);
+  }
+  .ogsm-content-cell:last-child { border-right: none; }
+
+  .ogsm-cell-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--green-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .ogsm-cell-content {
+    font-size: 0.92rem;
+    color: var(--white-dim);
+    line-height: 1.6;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  @media (max-width: 640px) {
+    .ogsm-row { grid-template-columns: 80px 1fr; }
+    .ogsm-row-special { grid-template-columns: 80px 1fr; }
+    .ogsm-row-special .ogsm-content-cell:last-child {
+      grid-column: 2;
+      border-top: 1px solid var(--border-dim);
+    }
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-section {
+    background: var(--dark);
+  }
+
+  .timeline {
+    max-width: 800px;
+    margin: 3rem auto 0;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 4px;
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px rgba(118,185,0,0.6);
+  }
+
+  .timeline-phase {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--white-muted);
+    line-height: 1.7;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid var(--border-dim);
+    padding: 3rem 6%;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--green); }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: var(--white-muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+
+  .footer-divider {
+    height: 1px;
+    background: var(--border-dim);
+    margin: 1.5rem auto;
+    max-width: 400px;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== CHIP DECORATION ===== */
+  .chip-accent {
+    display: inline-block;
+    background: var(--green-glow-sm);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TSURI<span>-II</span></div>
+  <ul class="nav-links">
+    <li><a href="#mission">使命</a></li>
+    <li><a href="#modules">課程模組</a></li>
+    <li><a href="#habits">起手式</a></li>
+    <li><a href="#ogsm">OGSM</a></li>
+    <li><a href="#journey">學習旅程</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Personal Transformation System</div>
+  <h1 class="hero-title">TSURI<span>-II</span></h1>
+  <div class="hero-subtitle">無悔人生 完全進化計畫</div>
+  <p class="hero-tagline">
+    以 <strong>OGSM 策略框架</strong> 為核心骨幹，<br>
+    整合每日起手式、人生961、MMT 等工具，<br>
+    系統性打造你專屬的 <strong>無悔人生作業系統</strong>。
+  </p>
+  <div class="hero-cta">
+    <a href="#modules" class="btn-primary">探索課程模組</a>
+    <a href="#habits" class="btn-ghost">查看每日起手式</a>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    SCROLL
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <div class="section-label">Core Mission</div>
+    <h2 class="section-title">什麼是無悔人生？</h2>
+    <div class="mission-quote">
+      每時每刻所做的<em>選擇</em>、付出的<em>努力</em>、冒的<em>風險</em>，<br>
+      都與人生總體使命感一致，<em>不管結果如何！</em>
+    </div>
+    <p class="section-desc" style="margin: 0 auto; text-align: center;">
+      TSURI-II 不只是一門課程，而是一套整合式的人生作業系統。透過科學化工具與教練制陪跑，
+      幫助你釐清方向、建立習慣、持續成長，最終活出不留遺憾的生命品質。
+    </p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">5</div>
+      <div class="stat-label">核心工具模組</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10</div>
+      <div class="stat-label">每日起手式習慣</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">90</div>
+      <div class="stat-label">天持續養成週期</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1:1</div>
+      <div class="stat-label">Coach 陪跑模式</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+  <div class="modules-header">
+    <div class="section-label">Course Modules</div>
+    <h2 class="section-title">五大核心模組</h2>
+    <p class="section-desc">每個工具獨立可運作，整合使用時發揮最大效益。</p>
+  </div>
+
+  <div class="module-grid">
+    <div class="module-card">
+      <div class="module-icon">🎯</div>
+      <div class="module-tag">Module 01</div>
+      <div class="module-name">OGSM 人生策略地圖</div>
+      <div class="module-desc">
+        以 Objective（最終目的）、Goal（具體目標）、Strategy（策略）、Measure（檢核）四個維度，
+        將人生願景轉化為可執行的一頁式行動藍圖。
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🔢</div>
+      <div class="module-tag">Module 02</div>
+      <div class="module-name">人生 9-6-1 優先框架</div>
+      <div class="module-desc">
+        系統性盤點人生中最重要的 9 個角色、6 個領域、1 個使命，
+        讓你清楚知道時間與精力該如何分配，告別忙碌卻不充實的感覺。
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">⚡</div>
+      <div class="module-tag">Module 03</div>
+      <div class="module-name">每日起手式</div>
+      <div class="module-desc">
+        10 個核心習慣構成的每日啟動儀式，搭配量化打分系統，
+        以三個月為週期追蹤個人成長，將正確行為內化為自動化系統。
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📅</div>
+      <div class="module-tag">Module 04</div>
+      <div class="module-name">人生重大事件年表</div>
+      <div class="module-desc">
+        透過系統性回顧人生重大事件，識別個人模式、挖掘核心價值觀，
+        為未來的目標設定提供最真實的基準點。
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🧠</div>
+      <div class="module-tag">Module 05</div>
+      <div class="module-name">MMT 心智突破工具</div>
+      <div class="module-desc">
+        突破思維慣性的結構化工具，協助你在關鍵決策點看見更多可能性，
+        做出與人生使命一致的高品質選擇。
+      </div>
+    </div>
+
+    <div class="module-card" style="background: var(--green-glow-sm); border: 1px solid var(--border);">
+      <div class="module-icon" style="background: var(--green); color: #000; font-size: 1.3rem;">🤝</div>
+      <div class="module-tag">Coaching</div>
+      <div class="module-name">1-on-1 教練陪跑</div>
+      <div class="module-desc">
+        每週 Coachee 回報點檢 + Coach 個人化建議，每週挑戰一件舒適圈外的事，
+        確保工具不只是「學了」，而是真正「用了、變了」。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABITS -->
+<section class="habits" id="habits">
+  <div class="habits-inner">
+    <div class="habits-left">
+      <div class="section-label">Daily Startup Ritual</div>
+      <h2 class="section-title">每日起手式<br>10 個核心習慣</h2>
+      <p class="section-desc" style="margin-bottom: 2rem;">
+        每天滿分 10 分。透過量化記錄，讓好習慣不再依賴意志力，而是成為自動運作的系統。
+      </p>
+      <ul class="habits-list">
+        <li class="habit-item">
+          <div class="habit-index">A</div>
+          <div class="habit-text">起手式起動每一天</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">B</div>
+          <div class="habit-text">每日日記 · 早晨感謝</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">C</div>
+          <div class="habit-text">目標設定 · 找到意義，找到快樂</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">D</div>
+          <div class="habit-text">維持並建立正向的人際關係</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">E</div>
+          <div class="habit-text">全心全意投入生活</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">F</div>
+          <div class="habit-text">健康 / 體重 / 營養</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">G</div>
+          <div class="habit-text">好的睡眠</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">H</div>
+          <div class="habit-text">道謝、道歉、道愛、道別</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">I</div>
+          <div class="habit-text">輸出（文字、話語、影音、談話、諮詢）</div>
+        </li>
+        <li class="habit-item">
+          <div class="habit-index">J</div>
+          <div class="habit-text">每日終覆盤：做的好事、覺察、幸福時刻</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="habits-right">
+      <div class="habits-score">
+        <div class="score-title">每日點檢系統</div>
+        <div class="score-ring-wrapper">
+          <div class="score-ring">
+            <div>
+              <div class="score-num">10</div>
+              <div class="score-max">/ 10</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-breakdown">
+          <div>
+            <div class="score-row">
+              <span class="score-row-label">身心健康</span>
+              <span class="score-row-val">F + G</span>
+            </div>
+            <div class="score-bar"><div class="score-bar-fill" style="width: 70%"></div></div>
+          </div>
+          <div>
+            <div class="score-row">
+              <span class="score-row-label">關係經營</span>
+              <span class="score-row-val">D + H</span>
+            </div>
+            <div class="score-bar"><div class="score-bar-fill" style="width: 80%"></div></div>
+          </div>
+          <div>
+            <div class="score-row">
+              <span class="score-row-label">目標系統</span>
+              <span class="score-row-val">A + B + C</span>
+            </div>
+            <div class="score-bar"><div class="score-bar-fill" style="width: 90%"></div></div>
+          </div>
+          <div>
+            <div class="score-row">
+              <span class="score-row-label">成長輸出</span>
+              <span class="score-row-val">E + I + J</span>
+            </div>
+            <div class="score-bar"><div class="score-bar-fill" style="width: 60%"></div></div>
+          </div>
+        </div>
+
+        <div class="coaching-box">
+          <div class="coaching-label">Coaching 陪跑機制</div>
+          <ul class="coaching-items">
+            <li>每週自問：更了解自己的關鍵問題</li>
+            <li>每週挑戰舒適圈，為別人努力一件事</li>
+            <li>Coachee 週回報 + Coach 個人化建議</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OGSM -->
+<section class="ogsm-section" id="ogsm">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-label">Strategic Framework</div>
+    <h2 class="section-title">OGSM 人生一頁藍圖</h2>
+    <p class="section-desc">
+      將模糊的人生夢想，轉化為清晰可執行的四層戰略架構。
+    </p>
+
+    <div class="ogsm-grid">
+      <div class="ogsm-row">
+        <div class="ogsm-label-cell">
+          <div class="ogsm-letter">O</div>
+          <div class="ogsm-word">Objective</div>
+        </div>
+        <div class="ogsm-content-cell">
+          <div class="ogsm-cell-label">最終目的</div>
+          <div class="ogsm-cell-content">定義你的人生使命——一句話說清楚你為何而活、想成為什麼樣的人，作為所有決策的最高準則。</div>
+        </div>
+      </div>
+
+      <div class="ogsm-row">
+        <div class="ogsm-label-cell">
+          <div class="ogsm-letter">G</div>
+          <div class="ogsm-word">Goal</div>
+        </div>
+        <div class="ogsm-content-cell">
+          <div class="ogsm-cell-label">具體目標</div>
+          <div class="ogsm-cell-content">設定 3–5 年內可量化的里程碑，讓你知道自己是否真的在往對的方向前進，而非只是「感覺有努力」。</div>
+        </div>
+      </div>
+
+      <div class="ogsm-row">
+        <div class="ogsm-label-cell">
+          <div class="ogsm-letter">S</div>
+          <div class="ogsm-word">Strategy</div>
+        </div>
+        <div class="ogsm-content-cell">
+          <div class="ogsm-cell-label">策略</div>
+          <div class="ogsm-cell-content">列出達成目標的關鍵行動方向與優先排序，聚焦資源在真正重要的事，避免分心。</div>
+        </div>
+      </div>
+
+      <div class="ogsm-row ogsm-row-special">
+        <div class="ogsm-label-cell">
+          <div class="ogsm-letter">M</div>
+          <div class="ogsm-word">Measure</div>
+        </div>
+        <div class="ogsm-content-cell">
+          <div class="ogsm-cell-label">Dashboard · 衡量指標</div>
+          <div class="ogsm-cell-content">設計可視化的追蹤儀表板，讓進度一目了然，讓偏差即時可見。</div>
+        </div>
+        <div class="ogsm-content-cell">
+          <div class="ogsm-cell-label">Action Plans · 行動計畫</div>
+          <div class="ogsm-cell-content">具體到「今週要做什麼」的行動清單，讓策略落地，不只存在於紙上。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="timeline-section" id="journey">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-label">Learning Journey</div>
+    <h2 class="section-title">三階段學習旅程</h2>
+    <p class="section-desc">從自我盤點到習慣固化，每個階段環環相扣。</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Phase 1 · 覺察</div>
+        <div class="timeline-title">釐清現況 · 定位自己</div>
+        <div class="timeline-desc">
+          透過人生重大事件年表回顧過去，以 9-6-1 框架盤點現況，
+          找到你真正在乎的事，為 OGSM 藍圖打下紮實基礎。
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Phase 2 · 設計</div>
+        <div class="timeline-title">建立策略 · 設計系統</div>
+        <div class="timeline-desc">
+          完成個人 OGSM 一頁藍圖，導入每日起手式 10 個習慣，
+          建立量化追蹤機制，讓好的行為有系統可依循。
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Phase 3 · 固化</div>
+        <div class="timeline-title">陪跑養成 · 持續進化</div>
+        <div class="timeline-desc">
+          以 90 天為一個養成週期，透過 Coach 每週陪跑與回顧，
+          將工具、習慣、思維模式深度整合，形成個人獨特的無悔人生作業系統。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TSURI<span>-II</span></div>
+  <div class="footer-tagline">
+    無悔人生不是結果，而是一種每天都在實踐的選擇方式。
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2025 TSURI-II · Powered by OGSM 協會</div>
+</footer>
+
+</body>
+</html>
